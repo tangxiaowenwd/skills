@@ -10,18 +10,33 @@ skill-name/
 │   ├── 02-xxx.md
 │   ├── 03-xxx.md
 │   ├── 04-xxx.md
+│   ├── 05-effectiveness-validation.md  # 含效果验证时
 │   └── check-checklist.md   # 必需
-└── templates/
-    ├── p-xxx.md             # P 阶段
-    ├── d-xxx.md             # D 阶段
-    ├── c-xxx.md             # C 阶段
-    ├── a-xxx.md             # A 阶段
-    └── f-final-review.md    # 终审，必需
+├── templates/
+│   ├── p-xxx.md             # P 阶段
+│   ├── d-xxx.md             # D 阶段
+│   ├── c-xxx-verification.md # C1 规范合规
+│   ├── c-xxx-effectiveness.md# C2 效果验证
+│   ├── a-xxx.md             # A 阶段
+│   └── f-final-review.md    # 终审，必需
+└── scripts/                 # 可选，审计 / 校验脚本
+    └── audit-skills.py
 ```
 
 - 目录名即 `name`，用小写中划线命名。
 - references 专题按需（通常 3-5 份），`check-checklist.md` 必需。
-- templates 至少 5 份（P/D/C/A/终审）。
+- templates 至少 6 份（P/D/C1/C2/A/终审）。
+
+### 模板命名
+
+两种命名都接受，但必须能看出所属阶段：
+
+| 方式 | 示例 | 适用 |
+| --- | --- | --- |
+| 阶段前缀 | `p-skill-plan.md`、`c-skill-effectiveness.md` | 推荐，新 skill 一律用这种 |
+| 语义化名 + 模板表标注阶段 | `test-plan-template.md`（P）、`test-report.md`（C） | 仅限早期已有 skill，避免大规模重命名破坏引用 |
+
+语义化名的 skill，其 SKILL.md 的模板表"阶段"列必须一一标清，审计脚本按该列判定。新建 skill 不得再用语义化名。
 
 ## SKILL.md 九章节（顺序固定）
 
@@ -56,7 +71,9 @@ description: 触发场景 + 能力说明 + "本 skill 按 PDCA 循环运行..."
 P / D / C / A 四节，每节：
 - 编号步骤
 - 输入 / 交付物 / 退出条件
-- **C 节必须有多 agent 分工表**（检查员 / 只负责 / 加载）+ 汇总规则
+- **C 节必须是双闸门**：C1 规范合规（三检查员：结构 / PDCA与模板 / 引用与触发词）+ C2 效果验证（三级试跑 + 五项判定 + 独立判定人）
+- C 节必须有四类检查员分工表（检查员 / 只负责 / 加载）+ 汇总规则
+- C 节必须写明"只过 C1 不放行"
 
 ### 6. References 路由
 
