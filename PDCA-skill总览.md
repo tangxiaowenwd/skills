@@ -1,6 +1,6 @@
 # 软件工程 Skill 库 · PDCA 总览
 
-> 20 个 skill，全部按 Plan-Do-Check-Act 组织。**每阶段有交付物，交付物必须用模板生成，C 阶段多 agent 分工检查，交付前独立终审。**
+> 21 个 skill，全部按 Plan-Do-Check-Act 组织。**每阶段有交付物，交付物必须用模板生成，C 阶段多 agent 分工检查，交付前独立终审。**
 
 | Skill | P 计划 | D 执行 | C 检查 | A 改进 | 终审 | 检查项 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -22,6 +22,7 @@
 | **integration-testing** | 集成计划卡 | 集成测试代码 + 联调记录 | 契约一致性验证报告 | 集成治理台账 | `f-final-review` | 33 条 |
 | **system-testing** | 系统测试计划 | 执行记录 | 质量验证报告 | 准出决策单 | `f-final-review` | 39 条 |
 | **test-plan-design** | 测试方案 | 用例集 | 评审报告 | 修订记录 | `f-final-review` | 54 条 |
+| **test-design** | 测试设计计划 | 五章设计文档 + 过程记录 | 四维验证报告 | 修订与反例沉淀 | `f-final-review` | 72 条 |
 | **test-execution** | 执行计划卡 | 执行记录 + 缺陷单 | 测试报告 | 复盘记录 | `f-final-review` | 40 条 |
 | **automation-coding** | 自动化计划卡 | 自动化代码 | 稳定性报告 | 维护台账 | `f-final-review` | 36 条 |
 
@@ -46,9 +47,10 @@
 ```
 文档补齐（前置）：feature-mapping（代码反推功能 / IO / 架构 / 时序，作为事实基线）
 P 计划：requirement-analysis → system-design / frontend / api / cli
+P→D 设计层：test-plan-design（定范围与策略）→ test-design（功能→架构→模块→设计→用例）
 D 执行：coding（git-workflow 全程约束）→ automation-coding
         开发期质量环：code-review（检查）→ refactoring（改进）→ performance-tuning（专项）
-C 检查：test-plan-design（含评审）→ unit / integration / system-testing → test-execution
+C 检查：unit / integration / system-testing → test-execution
         code-quality-metrics（质量度量专项）
 A 改进：复盘 → 技术债/风险登记 → 下一轮需求输入
 体系自维护：write-skills（新增 / 修改 / 优化 skill，驱动整个 skill 库演进）
