@@ -8,7 +8,8 @@
 | --- | --- |
 | `skills/` | 13 个 skill 源码（`SKILL.md` + `references/` + `templates/`） |
 | `releases/` | 14 个安装包 zip（13 个单包 + 1 个全量总包） |
-| `templates/` | 按研发链路排序的模板库（71 个模板 + 13 份检查清单） |
+
+> **模板位置说明**：所有模板一律放在各自 skill 的 `templates/` 目录下（P/D/C/A + 终审），检查清单位于各自 skill 的 `references/check-checklist.md`。仓库根目录不设集中模板库——集中库是早期遗留副本，与各 skill 内模板完全重复，已移除。
 
 ## 安装
 
