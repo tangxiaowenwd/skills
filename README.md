@@ -1,24 +1,27 @@
 # 软件工程 Skill 库（PDCA 版）
 
-13 个按 **PDCA 戴明循环**组织的软件工程 skill，覆盖需求分析 → 设计 → 编码 → 测试 → 自动化全链路。每个 skill 的 P/D/C/A 四阶段都有交付物、模板和检查清单；C 阶段多 agent 分工检查；交付前独立终审。
+21 个按 **PDCA 戴明循环**组织的软件工程 skill，覆盖需求分析 → 设计 → 编码 → 测试 → 自动化全链路。每个 skill 的 P/D/C/A 四阶段都有交付物、模板和检查清单；C 阶段多 agent 分工检查；交付前独立终审。
 
 ## 仓库结构
 
 | 目录 | 内容 |
 | --- | --- |
-| `skills/` | 13 个 skill 源码（`SKILL.md` + `references/` + `templates/`） |
-| `releases/` | 14 个安装包 zip（13 个单包 + 1 个全量总包） |
+| `skills/` | 21 个 skill 源码（`SKILL.md` + `references/` + `templates/`） |
 
 > **模板位置说明**：所有模板一律放在各自 skill 的 `templates/` 目录下（P/D/C/A + 终审），检查清单位于各自 skill 的 `references/check-checklist.md`。仓库根目录不设集中模板库——集中库是早期遗留副本，与各 skill 内模板完全重复，已移除。
+>
+> **交付形态**：本仓库只存 skill 源码，不提供打包 zip。不设 `releases/` 目录。
 
 ## 安装
 
-```bash
-# 全部安装：解压总包到 skills 目录
-unzip releases/software-engineering-skills.zip -d ~/.codebuddy/skills/
+直接克隆仓库，把 `skills/` 下需要的 skill 目录复制到 `~/.codebuddy/skills/`：
 
-# 或只装单个
-unzip releases/coding-skill.zip -d ~/.codebuddy/skills/
+```bash
+git clone https://github.com/tangxiaowenwd/skills.git
+cp -r skills/<skill-name> ~/.codebuddy/skills/
+
+# 或全部安装
+cp -r skills/* ~/.codebuddy/skills/
 ```
 
 新开会话后 skill 即可被识别。
@@ -27,7 +30,7 @@ unzip releases/coding-skill.zip -d ~/.codebuddy/skills/
 
 # 软件工程 Skill 库 · PDCA 总览
 
-> 13 个 skill，全部按 Plan-Do-Check-Act 组织。**每阶段有交付物，交付物必须用模板生成，C 阶段多 agent 分工检查，交付前独立终审。**
+> 21 个 skill，全部按 Plan-Do-Check-Act 组织。**每阶段有交付物，交付物必须用模板生成，C 阶段多 agent 分工检查，交付前独立终审。**
 
 | Skill | P 计划 | D 执行 | C 检查 | A 改进 | 终审 | 检查项 |
 | --- | --- | --- | --- | --- | --- | --- |
