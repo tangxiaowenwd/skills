@@ -1,6 +1,6 @@
 # 软件工程 Skill 库 · PDCA 总览
 
-> 17 个 skill，全部按 Plan-Do-Check-Act 组织。**每阶段有交付物，交付物必须用模板生成，C 阶段多 agent 分工检查，交付前独立终审。**
+> 20 个 skill，全部按 Plan-Do-Check-Act 组织。**每阶段有交付物，交付物必须用模板生成，C 阶段多 agent 分工检查，交付前独立终审。**
 
 | Skill | P 计划 | D 执行 | C 检查 | A 改进 | 终审 | 检查项 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,6 +15,9 @@
 | **refactoring** | 重构计划 | 重构执行记录 | 行为不变验证 | 沉淀与还债 | `f-final-review` | 24 条 |
 | **performance-tuning** | 优化计划 | 瓶颈定位 + 优化记录 | 效果与回归验证 | 配置固化防退化 | `f-final-review` | 26 条 |
 | **git-workflow** | 工作流约定 | Git 操作记录 | 合规审计 | 规范迭代沉淀 | `f-final-review` | 25 条 |
+| **code-quality-metrics** | 度量计划 | 度量记录 | 数据校验报告 | 门禁与改进计划 | `f-final-review` | 26 条 |
+| **write-skills** | Skill 变更计划 | Skill 编写记录 | 规范校验报告 | 发布与迭代记录 | `f-final-review` | 30 条 |
+| **feature-mapping** | 梳理计划 | 梳理记录 | 核对报告 | 功能梳理文档 | `f-final-review` | 27 条 |
 | **unit-testing** | 单测计划卡 | 测试代码 | 覆盖率报告 | 维护台账 | `f-final-review` | 35 条 |
 | **integration-testing** | 集成计划卡 | 集成测试代码 + 联调记录 | 契约一致性验证报告 | 集成治理台账 | `f-final-review` | 33 条 |
 | **system-testing** | 系统测试计划 | 执行记录 | 质量验证报告 | 准出决策单 | `f-final-review` | 39 条 |
@@ -41,11 +44,14 @@
 ## 宏观 PDCA（跨 skill 的大环）
 
 ```
+文档补齐（前置）：feature-mapping（代码反推功能 / IO / 架构 / 时序，作为事实基线）
 P 计划：requirement-analysis → system-design / frontend / api / cli
 D 执行：coding（git-workflow 全程约束）→ automation-coding
         开发期质量环：code-review（检查）→ refactoring（改进）→ performance-tuning（专项）
 C 检查：test-plan-design（含评审）→ unit / integration / system-testing → test-execution
+        code-quality-metrics（质量度量专项）
 A 改进：复盘 → 技术债/风险登记 → 下一轮需求输入
+体系自维护：write-skills（新增 / 修改 / 优化 skill，驱动整个 skill 库演进）
 ```
 
 每个 skill 内部又跑自己的小 PDCA——大环套小环。
